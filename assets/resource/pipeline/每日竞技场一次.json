@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1796862503464,
+            "lastSyncTime": 1797209059192,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\AFK-Journey\\assets\\resource\\pipeline\\每日竞技场一次.json",
             "savedViewport": {
-                "x": -1524,
-                "y": 543,
-                "zoom": 0.53
+                "x": -1421,
+                "y": 486,
+                "zoom": 0.59
             },
             "filename": "每日竞技场一次",
             "version": "v2.1.1"
@@ -419,7 +419,8 @@
         "next": [
             "选择常规玩法",
             "[JumpBack]进入玩法目录界面-竞技场-第二次",
-            "[JumpBack]关闭弹窗-竞技场"
+            "[JumpBack]关闭弹窗-竞技场",
+            "[JumpBack]界面纯黑尝试点击-竞技场"
         ],
         "$__mpe_code": {
             "position": {
@@ -656,6 +657,43 @@
             "position": {
                 "x": 6473,
                 "y": -175
+            }
+        }
+    },
+    "界面纯黑尝试点击-竞技场": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    253,
+                    1007,
+                    220,
+                    104
+                ],
+                "lower": [
+                    [
+                        0,
+                        0,
+                        0
+                    ]
+                ],
+                "upper": [
+                    [
+                        0,
+                        0,
+                        0
+                    ]
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2500,
+        "$__mpe_code": {
+            "position": {
+                "x": 3563,
+                "y": -530
             }
         }
     }
