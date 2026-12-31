@@ -1,16 +1,18 @@
 {
     "interface_version": 2,
     "name": "AFK-Journey",
-    "description": "《剑与远征：启程》自动化脚本 - 可以完成每日任务",
+    "description": "《剑与远征：启程》自动化脚本：基于 MaaFramework，覆盖日常任务、竞技场与挂机奖励",
     "contact": "",
     "license": "MIT",
-    "welcome": "欢迎使用剑与远征：启程自动化助手；不会领取每日任务奖励欧，因为次日会发邮箱里",
+    "welcome": "欢迎使用《剑与远征：启程》自动化脚本！默认已勾选全部日常任务；启动前请确保游戏已登录到主界面，每日任务奖励次日会通过邮箱发放，由「领取邮箱奖励」统一处理。",
     "version": "1.4.4",
     "controller": [
         {
             "name": "安卓端",
             "type": "Adb",
-            "display_short_side": 720
+            "display_short_side": 720,
+            "label": "安卓端（ADB）",
+            "description": "通过 ADB 连接安卓模拟器或真机，推荐 MuMu 模拟器（分辨率 1920 × 1080）"
         }
     ],
     "resource": [
@@ -26,7 +28,7 @@
             "name": "🎮 进入游戏",
             "entry": "进入游戏开始",
             "default_check": true,
-            "description": "启动游戏并进入游戏",
+            "description": "启动游戏并进入主界面，可在选项中关闭自动启动",
             "option": [
                 "启动模式"
             ],
@@ -37,7 +39,7 @@
             "name": "🤝 领取并赠送友情点",
             "entry": "领取并赠送友情点开始",
             "default_check": true,
-            "description": "领取并回赠友情点",
+            "description": "进入好友界面领取友情点，并回赠给好友",
             "label": "🤝 领取并赠送友情点",
             "doc": "自动完成「🤝 领取并赠送友情点」。"
         },
@@ -45,7 +47,7 @@
             "name": "⚡ 领取快速挂机奖励",
             "entry": "开始领取快速挂机奖励",
             "default_check": true,
-            "description": "领取挂机收益并使用一次快速挂机次数",
+            "description": "领取挂机收益，并使用一次快速挂机次数",
             "label": "⚡ 领取快速挂机奖励",
             "doc": "自动完成「⚡ 领取快速挂机奖励」。"
         },
@@ -53,7 +55,7 @@
             "name": "🏟️ 每日竞技场一次",
             "entry": "每日竞技场一次开始",
             "default_check": true,
-            "description": "完成一次竞技场挑战",
+            "description": "进入竞技场完成一次挑战",
             "label": "🏟️ 每日竞技场一次",
             "doc": "自动完成「🏟️ 每日竞技场一次」。"
         },
@@ -61,7 +63,7 @@
             "name": "🛒 商城购买一次",
             "entry": "商城购买一次开始",
             "default_check": true,
-            "description": "购买公会商店-每日刷新中的全英雄招募和史诗招募物品",
+            "description": "购买公会商店「每日刷新」中的全英雄招募与史诗招募物品",
             "label": "🛒 商城购买一次",
             "doc": "自动完成「🛒 商城购买一次」。"
         },
@@ -69,7 +71,7 @@
             "name": "📧 领取邮箱奖励",
             "entry": "领取邮箱奖励开始",
             "default_check": true,
-            "description": "领取邮箱内所有奖励",
+            "description": "一键领取邮箱内的全部奖励",
             "label": "📧 领取邮箱奖励",
             "doc": "自动完成「📧 领取邮箱奖励」。"
         }
@@ -78,13 +80,13 @@
         "启动模式": {
             "type": "select",
             "label": "启动模式",
-            "description": "选择启动游戏的方式",
+            "description": "选择「进入游戏」任务是否由脚本启动游戏，默认启动游戏",
             "default_case": "need_start",
             "cases": [
                 {
                     "name": "need_start",
                     "label": "🚀 启动游戏",
-                    "description": "让模拟器启动游戏",
+                    "description": "由模拟器启动游戏",
                     "pipeline_override": {
                         "进入游戏开始": {
                             "next": [
@@ -96,7 +98,7 @@
                 {
                     "name": "no_start",
                     "label": "📋 不需要启动游戏",
-                    "description": "不用启动游戏，用设置里的方式启动",
+                    "description": "不启动游戏，使用启动器设置里的启动方式",
                     "pipeline_override": {
                         "进入游戏开始": {
                             "next": [
